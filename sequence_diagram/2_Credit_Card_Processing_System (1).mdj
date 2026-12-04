@@ -1,0 +1,980 @@
+{
+  "_type": "Project",
+  "_id": "AAAAAAG12CC1C7E4557447DB5ECAA981",
+  "name": "2. CREDIT CARD PROCESSING SYSTEM",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAG0C1505A0991348999DDDBD684",
+      "_parent": {
+        "$ref": "AAAAAAG12CC1C7E4557447DB5ECAA981"
+      },
+      "name": "2. CREDIT CARD PROCESSING SYSTEM",
+      "ownedElements": [
+        {
+          "_type": "UMLCollaboration",
+          "_id": "AAAAAAG0953BB726EC6449E9519E570B",
+          "_parent": {
+            "$ref": "AAAAAAG0C1505A0991348999DDDBD684"
+          },
+          "name": "2. CREDIT CARD PROCESSING SYSTEM",
+          "ownedElements": [
+            {
+              "_type": "UMLInteraction",
+              "_id": "AAAAAAG61B8928D38184F6C83B525BBC",
+              "_parent": {
+                "$ref": "AAAAAAG0953BB726EC6449E9519E570B"
+              },
+              "name": "2. CREDIT CARD PROCESSING SYSTEM",
+              "participants": [
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAGE88ECDDBEA5740248590CD677",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "CARDHOLDER"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAGC132DC1EEA684E26B56118CB5",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "MERCHANT_POS"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAG6FE8F0B2E23846BD832FF02BC",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "AccountDB"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAG1F5C8D8F3B7145E598B7E4B1F",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "Ledger"
+                }
+              ],
+              "messages": [
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAGC4F8981D35D4477E919E0DFF2",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "1 : Swipe Card & Enter PIN",
+                  "source": {
+                    "$ref": "AAAAAAGE88ECDDBEA5740248590CD677"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAG1400561DBECF4E0398C0D4D37",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "2 : ValidateCardAndPIN(CardNo, PIN)",
+                  "source": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAGA487561B838B4568813A0435F",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "3 : Return Auth Validated",
+                  "source": {
+                    "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAGF5E885952CE84857B8C576F97",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "4 : CheckCreditLimit(CardNo, Amt)",
+                  "source": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAG381B0A8761A74EA689244DB64",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "5 : Return Funds Available",
+                  "source": {
+                    "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAG82A53CBF1BF347FAACA6F3637",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "6 : ScreenFraudRules(CardNo, MerchantID)",
+                  "source": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAG1F5C8D8F3B7145E598B7E4B1F"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAG169D8D70BEDD42C18769398A7",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "7 : Return Risk Cleared",
+                  "source": {
+                    "$ref": "AAAAAAG1F5C8D8F3B7145E598B7E4B1F"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAG8500929BF90946798DEA37A34",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "8 : DeductAmount(CardNo, Amt)",
+                  "source": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAG8A8D7AD69B76402A98A69B692",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "9 : Return Updated Balance",
+                  "source": {
+                    "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "messageSort": "reply"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAGDDC8C2DF3FBA4167A52BB110B",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "10 : RecordSettlement(TxnID, Amt)",
+                  "source": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAG1F5C8D8F3B7145E598B7E4B1F"
+                  },
+                  "messageSort": "synchCall"
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "AAAAAAG54FF1B768C1E4890B58E456FB",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "11 : Return Digital Receipt",
+                  "source": {
+                    "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                  },
+                  "target": {
+                    "$ref": "AAAAAAGE88ECDDBEA5740248590CD677"
+                  },
+                  "messageSort": "reply"
+                }
+              ],
+              "ownedElements": [
+                {
+                  "_type": "UMLSequenceDiagram",
+                  "_id": "AAAAAAGB2DC825974814BBD9ECD94C06",
+                  "_parent": {
+                    "$ref": "AAAAAAG61B8928D38184F6C83B525BBC"
+                  },
+                  "name": "2. CREDIT CARD PROCESSING SYSTEM",
+                  "defaultDiagram": true,
+                  "ownedViews": [
+                    {
+                      "_type": "UMLTextView",
+                      "_id": "AAAAAAG90D226118D974782BFF6A3470",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "font": "Arial;22;1",
+                      "left": 110,
+                      "top": 15,
+                      "width": 900,
+                      "height": 30,
+                      "text": "2. CREDIT CARD PROCESSING SYSTEM",
+                      "horizontalAlignment": 1,
+                      "verticalAlignment": 1,
+                      "fillColor": "#ffffff",
+                      "lineColor": "#ffffff",
+                      "fontColor": "#000000"
+                    },
+                    {
+                      "_type": "UMLFrameView",
+                      "_id": "AAAAAAG996B9CBD67F3464BBA50E2CBE",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "font": "Arial;13;0",
+                      "left": 40,
+                      "top": 60,
+                      "width": 940,
+                      "height": 900,
+                      "subViews": [],
+                      "name": "sd CREDIT CARD PROCESSING",
+                      "frameType": "sd",
+                      "model": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      }
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAAAG4C1182DAA66248469B44BCE20",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGE88ECDDBEA5740248590CD677"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAG1ED5D6AD510A4E03AC2799E74",
+                          "_parent": {
+                            "$ref": "AAAAAAG4C1182DAA66248469B44BCE20"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAGE88ECDDBEA5740248590CD677"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGC74C574DFFD147A99B290779E",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGB4A86EE0E1274AAD9C8DE6FEA",
+                              "visible": true,
+                              "font": "Arial;13;1",
+                              "text": "CARDHOLDER",
+                              "left": 110,
+                              "top": 100,
+                              "width": 120,
+                              "height": 20
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGEB9C770BC22C4D12A610FF74D",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGA5119A84C4334DD79CBE6BF0A",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            }
+                          ],
+                          "font": "Arial;13;0",
+                          "left": 110,
+                          "top": 90,
+                          "width": 120,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAAAG9218DEADEF034645B4878B1D3",
+                          "_parent": {
+                            "$ref": "AAAAAAG4C1182DAA66248469B44BCE20"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAGE88ECDDBEA5740248590CD677"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 170,
+                          "top": 130,
+                          "width": 1,
+                          "height": 790
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "left": 110,
+                      "top": 90,
+                      "width": 120,
+                      "height": 830,
+                      "fillColor": "#ffffff"
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAAAG55422C444DD647F6AC8586F61",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAG89C6C32956544C7EB87608E1C",
+                          "_parent": {
+                            "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG018D41C3237D4BDAABD91F488",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG0EB4A97DF391436F963F7C651",
+                              "visible": true,
+                              "font": "Arial;13;1",
+                              "text": "MERCHANT_POS",
+                              "left": 340,
+                              "top": 100,
+                              "width": 120,
+                              "height": 20
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG88E71FB5FD894559BCBD16CA7",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG4F99A125DADB4EB2AC74E1FCC",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            }
+                          ],
+                          "font": "Arial;13;0",
+                          "left": 340,
+                          "top": 90,
+                          "width": 120,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAAAGF589D792DF4E428C82AB72763",
+                          "_parent": {
+                            "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAGC132DC1EEA684E26B56118CB5"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 400,
+                          "top": 130,
+                          "width": 1,
+                          "height": 790
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "left": 340,
+                      "top": 90,
+                      "width": 120,
+                      "height": 830,
+                      "fillColor": "#ffffff"
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAAAG617BCF1F042C48359E6425F3D",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAG0ED851CB6D21419B85D85A28F",
+                          "_parent": {
+                            "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGEF81BBB630834A92AA470B6A6",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG23162B23809041509E1DB643C",
+                              "visible": true,
+                              "font": "Arial;13;1",
+                              "text": "AccountDB «Passive»",
+                              "left": 570,
+                              "top": 100,
+                              "width": 120,
+                              "height": 20
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG92F0ADD3D4B8444DB99DC1D73",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG00ED5D510C9F483599AD051CF",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            }
+                          ],
+                          "font": "Arial;13;0",
+                          "left": 570,
+                          "top": 90,
+                          "width": 120,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAAAGDD50B945BFFA48AD97D0315C0",
+                          "_parent": {
+                            "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAG6FE8F0B2E23846BD832FF02BC"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 630,
+                          "top": 130,
+                          "width": 1,
+                          "height": 790
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "left": 570,
+                      "top": 90,
+                      "width": 120,
+                      "height": 830,
+                      "fillColor": "#e3f2fd"
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "AAAAAAG2E89D2DCD58840CEAF5D36032",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG1F5C8D8F3B7145E598B7E4B1F"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGCA9CDBE3EAD54DDB900221CC0",
+                          "_parent": {
+                            "$ref": "AAAAAAG2E89D2DCD58840CEAF5D36032"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAG1F5C8D8F3B7145E598B7E4B1F"
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG88626254861E48789315D4491",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG6199D939686349BAA242A95B9",
+                              "visible": true,
+                              "font": "Arial;13;1",
+                              "text": "Ledger «Passive»",
+                              "left": 800,
+                              "top": 100,
+                              "width": 120,
+                              "height": 20
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGA3295DBF11AC4502B9F26CBEF",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG0D22D08D2F5640ABA4436F26B",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            }
+                          ],
+                          "font": "Arial;13;0",
+                          "left": 800,
+                          "top": 90,
+                          "width": 120,
+                          "height": 40
+                        },
+                        {
+                          "_type": "UMLLinePartView",
+                          "_id": "AAAAAAGCDD8CBB861A2498F82C1DD793",
+                          "_parent": {
+                            "$ref": "AAAAAAG2E89D2DCD58840CEAF5D36032"
+                          },
+                          "model": {
+                            "$ref": "AAAAAAG1F5C8D8F3B7145E598B7E4B1F"
+                          },
+                          "font": "Arial;13;0",
+                          "left": 860,
+                          "top": 130,
+                          "width": 1,
+                          "height": 790
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "left": 800,
+                      "top": 90,
+                      "width": 120,
+                      "height": 830,
+                      "fillColor": "#e3f2fd"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAG01DC2A0C4AA24164BDD8E1020",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGC4F8981D35D4477E919E0DFF2"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAGAE6A34D6805E4669A94332848",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "1 : Swipe Card & Enter PIN",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAG01DC2A0C4AA24164BDD8E1020"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG4C1182DAA66248469B44BCE20"
+                      },
+                      "lineStyle": 1,
+                      "points": "170:190;400:190"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAGDCEC8F1BCF13425899C5C59D6",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG1400561DBECF4E0398C0D4D37"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG56BA9F1B47F9400C94536B907",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "2 : ValidateCardAndPIN(CardNo, PIN)",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAGDCEC8F1BCF13425899C5C59D6"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "lineStyle": 1,
+                      "points": "400:252;630:252"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAGC1E7B53A34E64C49AD3A4EE56",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGA487561B838B4568813A0435F"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG4FE2AD522E904530863BC276E",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "3 : Return Auth Validated",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAGC1E7B53A34E64C49AD3A4EE56"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                      },
+                      "lineStyle": 1,
+                      "points": "630:314;400:314",
+                      "dashed": true
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAG5937761FCEA042BAA4F7CE605",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGF5E885952CE84857B8C576F97"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG3E732D91E83E426094A3D9EB1",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "4 : CheckCreditLimit(CardNo, Amt)",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAG5937761FCEA042BAA4F7CE605"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "lineStyle": 1,
+                      "points": "400:376;630:376"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAGA80854D3544749D384F4DEAAF",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG381B0A8761A74EA689244DB64"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG5E011906F51A482D909A6010F",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "5 : Return Funds Available",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAGA80854D3544749D384F4DEAAF"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                      },
+                      "lineStyle": 1,
+                      "points": "630:438;400:438",
+                      "dashed": true
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAGABBCE0DB44974C27840CFCF03",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG82A53CBF1BF347FAACA6F3637"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG8AFD970C574B499E9682AC6A8",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "6 : ScreenFraudRules(CardNo, MerchantID)",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAGABBCE0DB44974C27840CFCF03"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG2E89D2DCD58840CEAF5D36032"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "lineStyle": 1,
+                      "points": "400:500;860:500"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAG2485FB1B18B84544879A8850D",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG169D8D70BEDD42C18769398A7"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAGF347F290E21548C494D3CC13E",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "7 : Return Risk Cleared",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAG2485FB1B18B84544879A8850D"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG2E89D2DCD58840CEAF5D36032"
+                      },
+                      "lineStyle": 1,
+                      "points": "860:562;400:562",
+                      "dashed": true
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAGF7B46135BDC8400D83A19B2B0",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG8500929BF90946798DEA37A34"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG1E81496800114F23888B6F3C6",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "8 : DeductAmount(CardNo, Amt)",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAGF7B46135BDC8400D83A19B2B0"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "lineStyle": 1,
+                      "points": "400:624;630:624"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAG77E07AB046F14D148D0F46929",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG8A8D7AD69B76402A98A69B692"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG5C5B72A19EAC4BEABD269169E",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "9 : Return Updated Balance",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAG77E07AB046F14D148D0F46929"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG617BCF1F042C48359E6425F3D"
+                      },
+                      "lineStyle": 1,
+                      "points": "630:686;400:686",
+                      "dashed": true
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAG8B68BDC11C834B839BEB2FEA6",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGDDC8C2DF3FBA4167A52BB110B"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAG4A24C888C89A47D48E6463441",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "10 : RecordSettlement(TxnID, Amt)",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAG8B68BDC11C834B839BEB2FEA6"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG2E89D2DCD58840CEAF5D36032"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "lineStyle": 1,
+                      "points": "400:748;860:748"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "AAAAAAG07199FC58C834EFD97B4424D4",
+                      "_parent": {
+                        "$ref": "AAAAAAGB2DC825974814BBD9ECD94C06"
+                      },
+                      "model": {
+                        "$ref": "AAAAAAG54FF1B768C1E4890B58E456FB"
+                      },
+                      "subViews": [
+                        {
+                          "_type": "EdgeLabelView",
+                          "_id": "AAAAAAGB8DB3B16796E47B3B810B5FBD",
+                          "visible": true,
+                          "font": "Arial;11;0",
+                          "text": "11 : Return Digital Receipt",
+                          "alpha": 0,
+                          "distance": 15,
+                          "_parent": {
+                            "$ref": "AAAAAAG07199FC58C834EFD97B4424D4"
+                          },
+                          "edgePosition": 1
+                        }
+                      ],
+                      "font": "Arial;13;0",
+                      "head": {
+                        "$ref": "AAAAAAG4C1182DAA66248469B44BCE20"
+                      },
+                      "tail": {
+                        "$ref": "AAAAAAG55422C444DD647F6AC8586F61"
+                      },
+                      "lineStyle": 1,
+                      "points": "400:810;170:810",
+                      "dashed": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
